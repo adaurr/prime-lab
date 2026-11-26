@@ -15,6 +15,7 @@
 from __future__ import annotations
 
 from math import isqrt
+from operator import index
 
 # Bases that make Miller-Rabin deterministic below _MR_BOUND
 # (Sorenson & Webster, 2015).
@@ -28,6 +29,7 @@ _MR_EXTRA_BASES = (43, 47, 53, 59, 61, 67, 71, 73, 79, 83, 89, 97)
 
 def is_prime_trial(n: int) -> bool:
     """Exact primality by trial division up to sqrt(n)."""
+    n = index(n)  # accept NumPy integers too
     if n < 2:
         return False
     if n < 4:
@@ -45,6 +47,7 @@ def fermat_test(n: int, a: int) -> bool:
 
     False means n is certainly composite and a is a "Fermat witness".
     """
+    n, a = index(n), index(a)
     if n < 2:
         return False
     if n in (2, 3):
@@ -67,6 +70,7 @@ def miller_rabin_trace(n: int, a: int) -> list[int]:
     Useful to follow Miller-Rabin by hand. For a prime n the sequence
     either starts at 1 or reaches n - 1 (that is, -1) before the end.
     """
+    n, a = index(n), index(a)
     if n < 3 or n % 2 == 0:
         raise ValueError("n must be an odd integer >= 3")
     s, d = _decompose(n)
@@ -80,6 +84,7 @@ def miller_rabin_trace(n: int, a: int) -> list[int]:
 
 def miller_rabin_witness(n: int, a: int) -> bool:
     """Return True if base a proves that the odd number n > 3 is composite."""
+    n, a = index(n), index(a)
     s, d = _decompose(n)
     x = pow(a, d, n)
     if x in (1, n - 1):
@@ -98,6 +103,7 @@ def is_prime(n: int) -> bool:
     also tries 12 extra bases and answers "strong probable prime to 25
     bases": wrong answers are extremely unlikely but not ruled out.
     """
+    n = index(n)  # accept NumPy integers (pow() with a modulus needs Python ints)
     if n < 2:
         return False
     for p in _MR_BASES:

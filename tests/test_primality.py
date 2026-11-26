@@ -80,3 +80,12 @@ def test_first_13_bases_are_fooled_at_the_bound():
     # ...but base 43 proves it composite, so is_prime gets it right.
     assert miller_rabin_witness(n, 43)
     assert not is_prime(n)
+
+
+def test_accepts_numpy_integers():
+    import numpy as np
+
+    assert is_prime(np.int64(97)) and not is_prime(np.int64(561))
+    assert is_prime_trial(np.int64(97))
+    assert fermat_test(np.int64(561), np.int64(2))
+    assert miller_rabin_trace(np.int64(561), 2) == [263, 166, 67, 1, 1]
