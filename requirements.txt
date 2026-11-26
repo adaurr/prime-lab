@@ -1,7 +1,3 @@
-pandas
-numpy
+-e .[dev]
 scipy
-scikit-learn
-matplotlib
-pytest
-jupyterlab
+pandas
