@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "primelab"
+version = "0.1.0"
+description = "Prime numbers, primality tests and prime spirals: number theory meets statistics."
+readme = "README.md"
+license = "MIT"
+authors = [{ name = "Ada Suárez Urruzola" }]
+requires-python = ">=3.10"
+dependencies = ["numpy", "matplotlib"]
+
+[project.optional-dependencies]
+dev = ["pytest", "sympy", "jupyterlab"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
