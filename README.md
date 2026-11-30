@@ -1,16 +1,20 @@
 # prime-lab
 
-> How do prime numbers really distribute, and how well do classical approximations hold? Number theory meets statistics.
+> ¿Cómo se distribuyen realmente los números primos y qué tan bien se ajustan las aproximaciones clásicas? Teoría de números y estadística.
+
 
 ![Prime spirals: Ulam, Sacks and Vogel](figures/prime_spirals.png)
 
-## Question
+## Pregunta
 
-Primes look random at first sight, yet they follow deep regularities. This project builds the tools to generate and test primes, then uses visualisation and statistics to ask:
+A primera vista los primos parecen aleatorios, pero siguen regularidades profundas. Este proyecto construye las herramientas para generar y comprobar primos, y después usa la visualización y la estadística para preguntarse:
 
-- What structure appears when primes are drawn on spirals?
-- How well do classical approximations such as the prime number theorem fit the real counts?
-- Do the gaps between consecutive primes behave like a random process?
+- ¿Qué estructura aparece al dibujar los primos en espirales?
+
+- ¿Qué tan bien se ajustan a los recuentos reales aproximaciones clásicas como el teorema de los números primos?
+
+- ¿Se comportan los huecos entre primos consecutivos como un proceso aleatorio?
+
 
 ## Data
 
