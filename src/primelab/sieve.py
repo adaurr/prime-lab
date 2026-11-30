@@ -1,11 +1,11 @@
-"""Sieve of Eratosthenes: generate every prime up to n.
+"""Criba de Eratóstenes: genera todos los primos hasta n.
 
-Idea: write down 2..n, then for each prime p cross out its multiples.
-Whatever is never crossed out is prime. We only need to sieve with
-p <= sqrt(n): a composite m <= n always has a factor <= sqrt(m) <= sqrt(n),
-so it has already been crossed out by then.
+Idea: se escriben los números 2..n y, para cada primo p, se tachan sus
+múltiplos. Lo que nunca se tacha es primo. Basta con cribar con
+p <= sqrt(n): un compuesto m <= n siempre tiene un factor <= sqrt(m) <= sqrt(n),
+así que para entonces ya estará tachado.
 
-Complexity: O(n log log n) time and O(n) memory.
+Coste: O(n log log n) en tiempo y O(n) en memoria.
 """
 
 from __future__ import annotations
@@ -14,30 +14,30 @@ import numpy as np
 
 
 def prime_mask(n: int) -> np.ndarray:
-    """Return a boolean array ``mask`` of length n + 1 with ``mask[k]`` True iff k is prime.
+    """Devuelve un array booleano ``mask`` de longitud n + 1 con ``mask[k]`` True si y solo si k es primo.
 
-    Vectorised with NumPy: crossing out the multiples of p is a single
-    slice assignment ``mask[p*p::p] = False`` instead of a Python loop.
+    Vectorizada con NumPy: tachar los múltiplos de p es una sola
+    asignación por rebanada ``mask[p*p::p] = False`` en lugar de un bucle de Python.
     """
     if n < 0:
         raise ValueError("n must be non-negative")
     mask = np.ones(n + 1, dtype=bool)
-    mask[: min(2, n + 1)] = False  # 0 and 1 are not prime
+    mask[: min(2, n + 1)] = False  # 0 y 1 son primos
     for p in range(2, int(n**0.5) + 1):
         if mask[p]:
-            # Start at p*p: smaller multiples k*p (k < p) were already
-            # crossed out by the prime factors of k.
+            # Empezamos en p*p: los múltiplos menores k*p (k < p) ya se
+            # tacharon con los factores primos de k.
             mask[p * p :: p] = False
     return mask
 
 
 def sieve(n: int) -> np.ndarray:
-    """Return all primes <= n as a NumPy integer array."""
+    """Devuelve todos los primos <= n como un array de enteros de NumPy."""
     return np.flatnonzero(prime_mask(n))
 
 
 def sieve_naive(n: int) -> list[int]:
-    """Pure-Python sieve, kept for comparison with the vectorised version."""
+    """Criba en Python puro, para comparar con la versión vectorizada."""
     if n < 2:
         return []
     is_p = [True] * (n + 1)

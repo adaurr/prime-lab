@@ -1,15 +1,15 @@
-"""Primality tests: trial division, Fermat and Miller-Rabin.
+"""Tests de primalidad: división por tentativa, Fermat y Miller-Rabin.
 
-* Trial division is exact but slow: O(sqrt(n)) divisions.
-* Fermat's test uses Fermat's little theorem: if p is prime and
-  gcd(a, p) = 1, then a^(p-1) = 1 (mod p). If the congruence fails, n is
-  certainly composite. Carmichael numbers such as 561 pass it for every
-  base coprime to them, so on its own it can be fooled.
-* Miller-Rabin adds one more fact: modulo a prime, the only square roots
-  of 1 are 1 and -1. Writing n - 1 = 2^s * d (d odd), it squares a^d
-  repeatedly; finding x with x^2 = 1 but x != +-1 proves n composite.
-  Using the first 13 primes as bases makes it deterministic for every
-  n < 3,317,044,064,679,887,385,961,981.
+* La división por tentativa es exacta pero lenta: O(sqrt(n)) divisiones.
+* El test de Fermat usa el pequeño teorema de Fermat: si p es primo y
+  mcd(a, p) = 1, entonces a^(p-1) = 1 (mod p). Si la congruencia falla, n
+  es compuesto seguro. Los números de Carmichael, como el 561, lo pasan
+  con todas las bases coprimas con ellos, así que por sí solo se le puede engañar.
+* Miller-Rabin añade un hecho más: módulo un primo, las únicas raíces
+  cuadradas de 1 son 1 y -1. Escribiendo n - 1 = 2^s * d (d impar), eleva
+  a^d al cuadrado repetidamente; encontrar x con x^2 = 1 pero x != +-1
+  demuestra que n es compuesto. Usar como bases los 13 primeros primos
+  lo hace determinista para todo n < 3 317 044 064 679 887 385 961 981.
 """
 
 from __future__ import annotations
@@ -17,19 +17,19 @@ from __future__ import annotations
 from math import isqrt
 from operator import index
 
-# Bases that make Miller-Rabin deterministic below _MR_BOUND
-# (Sorenson & Webster, 2015).
+# Bases que hacen Miller-Rabin determinista por debajo de _MR_BOUND
+# (Sorenson y Webster, 2015).
 _MR_BASES = (2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41)
 _MR_BOUND = 3_317_044_064_679_887_385_961_981
-# The bound itself is the first number that fools all 13 bases above
-# (it equals 1287836182261 * 2575672364521), so for n >= _MR_BOUND we add
-# more bases. That makes failure very unlikely, but it is no longer a proof.
+# La propia cota es el primer número que engaña a las 13 bases anteriores
+# (es igual a 1287836182261 * 2575672364521), así que para n >= _MR_BOUND
+# añadimos más bases. Así un fallo es muy improbable, pero ya no es una demostración.
 _MR_EXTRA_BASES = (43, 47, 53, 59, 61, 67, 71, 73, 79, 83, 89, 97)
 
 
 def is_prime_trial(n: int) -> bool:
-    """Exact primality by trial division up to sqrt(n)."""
-    n = index(n)  # accept NumPy integers too
+    """Primalidad exacta por división por tentativa hasta sqrt(n)."""
+    n = index(n)  # acepta también enteros de NumPy
     if n < 2:
         return False
     if n < 4:
@@ -43,9 +43,9 @@ def is_prime_trial(n: int) -> bool:
 
 
 def fermat_test(n: int, a: int) -> bool:
-    """Return True if n passes Fermat's test to base a (n is *probably* prime).
+    """Devuelve True si n pasa el test de Fermat con base a (n es *probablemente* primo).
 
-    False means n is certainly composite and a is a "Fermat witness".
+    False significa que n es compuesto seguro y que a es un "testigo de Fermat".
     """
     n, a = index(n), index(a)
     if n < 2:
@@ -56,7 +56,7 @@ def fermat_test(n: int, a: int) -> bool:
 
 
 def _decompose(n: int) -> tuple[int, int]:
-    """Write n - 1 = 2^s * d with d odd; return (s, d)."""
+    """Escribe n - 1 = 2^s * d con d impar; devuelve (s, d)."""
     s, d = 0, n - 1
     while d % 2 == 0:
         s += 1
@@ -65,10 +65,10 @@ def _decompose(n: int) -> tuple[int, int]:
 
 
 def miller_rabin_trace(n: int, a: int) -> list[int]:
-    """Return the sequence a^d, a^(2d), a^(4d), ..., a^(2^s d) modulo n.
+    """Devuelve la sucesión a^d, a^(2d), a^(4d), ..., a^(2^s d) módulo n.
 
-    Useful to follow Miller-Rabin by hand. For a prime n the sequence
-    either starts at 1 or reaches n - 1 (that is, -1) before the end.
+    Sirve para seguir Miller-Rabin a mano. Si n es primo, la sucesión
+    o empieza en 1 o llega a n - 1 (es decir, -1) antes del final.
     """
     n, a = index(n), index(a)
     if n < 3 or n % 2 == 0:
@@ -83,7 +83,7 @@ def miller_rabin_trace(n: int, a: int) -> list[int]:
 
 
 def miller_rabin_witness(n: int, a: int) -> bool:
-    """Return True if base a proves that the odd number n > 3 is composite."""
+    """Devuelve True si la base a demuestra que el impar n > 3 es compuesto."""
     n, a = index(n), index(a)
     s, d = _decompose(n)
     x = pow(a, d, n)
@@ -97,13 +97,13 @@ def miller_rabin_witness(n: int, a: int) -> bool:
 
 
 def is_prime(n: int) -> bool:
-    """Miller-Rabin primality test.
+    """Test de primalidad de Miller-Rabin.
 
-    Deterministic (proven correct) for n < 3.3e24. Above that bound it
-    also tries 12 extra bases and answers "strong probable prime to 25
-    bases": wrong answers are extremely unlikely but not ruled out.
+    Determinista (con corrección demostrada) para n < 3,3e24. Por encima de
+    esa cota prueba además 12 bases extra y responde "probable primo fuerte
+    para 25 bases": un error es muy improbable, pero no está descartado.
     """
-    n = index(n)  # accept NumPy integers (pow() with a modulus needs Python ints)
+    n = index(n)  # acepta enteros de NumPy (pow() con módulo necesita enteros de Python)
     if n < 2:
         return False
     for p in _MR_BASES:
