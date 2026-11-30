@@ -1,6 +1,6 @@
 # prime-lab
 
->Números primos dibujados como espirales, comprobados con Fermat y Miller-Rabin, y explorados con estadística.
+> Números primos dibujados como espirales, comprobados con Fermat y Miller-Rabin, y explorados con estadística.
 
 ![Prime spirals: Ulam, Sacks and Vogel](figures/prime_spirals.png)
 
