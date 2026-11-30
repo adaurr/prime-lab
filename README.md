@@ -1,6 +1,6 @@
 # prime-lab
 
-> How do prime numbers really distribute, and how well do classical approximations hold? Number theory meets statistics.
+> Prime numbers drawn as spirals, tested with Fermat and Miller-Rabin, and explored with statistics.
 
 ![Prime spirals: Ulam, Sacks and Vogel](figures/prime_spirals.png)
 
@@ -64,6 +64,7 @@ Notebooks (the explanations are written in Spanish):
 - Statistics of prime gaps: comparison with Cramér's random model, Kolmogorov-Smirnov test, bootstrap
 - Chebyshev's bias and the last-digit bias of consecutive primes
 - Constructible numbers: the golden ratio, Fermat primes and the Gauss-Wantzel theorem
+- Galois theory: cyclotomic polynomials and why the general quintic is not solvable by radicals
 
 ## Author
 
