@@ -1,7 +1,7 @@
 # prime-lab
 
-> ¿Cómo se distribuyen realmente los números primos y qué tan bien se ajustan las aproximaciones clásicas? Teoría de números y estadística.
-
+<<<<<<< HEAD
+Números primos dibujados como espirales, comprobados con Fermat y Miller-Rabin, y explorados con estadística.
 
 ![Prime spirals: Ulam, Sacks and Vogel](figures/prime_spirals.png)
 
@@ -68,6 +68,7 @@ Notebooks (the explanations are written in Spanish):
 - Statistics of prime gaps: comparison with Cramér's random model, Kolmogorov-Smirnov test, bootstrap
 - Chebyshev's bias and the last-digit bias of consecutive primes
 - Constructible numbers: the golden ratio, Fermat primes and the Gauss-Wantzel theorem
+- Galois theory: cyclotomic polynomials and why the general quintic is not solvable by radicals
 
 ## Author
 
