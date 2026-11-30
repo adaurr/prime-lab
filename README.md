@@ -9,11 +9,8 @@
 A primera vista los primos parecen aleatorios, pero siguen regularidades profundas. Este proyecto construye las herramientas para generar y comprobar primos, y después usa la visualización y la estadística para preguntarse:
 
 - ¿Qué estructura aparece al dibujar los primos en espirales?
-
-- ¿Qué tan bien se ajustan a los recuentos reales aproximaciones clásicas como el teorema de los números primos?
-
-- ¿Se comportan los huecos entre primos consecutivos como un proceso aleatorio?
-
+- ¿Cómo de bien se ajustan a los recuentos reales aproximaciones clásicas como el teorema de los números primos?
+- ¿Cómo se distinguen los primos de los compuestos que se hacen pasar por primos (números de Carmichael)?
 
 ## Data
 
