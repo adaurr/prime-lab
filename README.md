@@ -61,7 +61,6 @@ Notebooks:
 ## Próximos pasos
 
 - Contar primos: π(x) frente a x/ln x y Li(x)
-- Estadística de los huecos entre primos: comparación con el modelo aleatorio de Cramér, test de Kolmogorov-Smirnov, bootstrap
 - El sesgo de Chebyshev y el sesgo en el último dígito de primos consecutivos
 - Números construibles: el número áureo, los primos de Fermat y el teorema de Gauss-Wantzel
 - Teoría de Galois: polinomios ciclotómicos y por qué la quíntica general no es resoluble por radicales
