@@ -22,7 +22,7 @@ El paquete `primelab` (en `src/primelab/`):
 
 | Módulo | Contenido |
 |---|---|
-| `sieve.py` | Criba de Eratóstenes vectorizada con NumPy (unas 300 veces más rápida que Python puro para n = 10⁶) |
+| `sieve.py` | Criba de Eratóstenes vectorizada con NumPy (unas 30 veces más rápida que Python puro para n = 10⁶) |
 | `primality.py` | División por tentativa, test de Fermat y Miller-Rabin; determinista para n < 3,3·10²⁴ usando como bases los 13 primeros primos |
 | `spirals.py` | Coordenadas y gráficos de las espirales de Ulam, Sacks y Vogel (ángulo áureo) |
 
@@ -33,7 +33,7 @@ Notebooks:
 | Notebook | Tema |
 |---|---|
 | [`00_math_notes`](notebooks/00_math_notes.ipynb) | Criba, aritmética modular, pequeño teorema de Fermat, números de Carmichael y Miller-Rabin, con ejemplos pequeños resueltos |
-| [`01_prime_spirals`](notebooks/01_spirals.ipynb) | Espirales de Ulam, Sacks y Vogel, el polinomio de Euler k² + k + 41 y el número áureo |
+| [`01_prime_spirals`](notebooks/01_prime_spirals.ipynb) | Espirales de Ulam, Sacks y Vogel, el polinomio de Euler k² + k + 41 y el número áureo |
 
 ## Resultados
 

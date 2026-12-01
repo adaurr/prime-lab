@@ -22,7 +22,7 @@ def prime_mask(n: int) -> np.ndarray:
     if n < 0:
         raise ValueError("n must be non-negative")
     mask = np.ones(n + 1, dtype=bool)
-    mask[: min(2, n + 1)] = False  # 0 y 1 son primos
+    mask[: min(2, n + 1)] = False  # 0 y 1 no son primos
     for p in range(2, int(n**0.5) + 1):
         if mask[p]:
             # Empezamos en p*p: los múltiplos menores k*p (k < p) ya se
