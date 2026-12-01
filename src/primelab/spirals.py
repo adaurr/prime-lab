@@ -1,12 +1,12 @@
-"""Prime spirals: place 1, 2, 3, ... on a spiral and highlight the primes.
+"""Espirales de primos: se colocan 1, 2, 3, ... sobre una espiral y se resaltan los primos.
 
-* Ulam (1963): integers on a square spiral. Primes cluster on diagonals,
-  because many quadratic polynomials such as 4k^2 + 2k + 41 trace them.
-* Sacks (1994): integer k at polar coordinates (sqrt(k), 2*pi*sqrt(k)),
-  so perfect squares line up on the positive x-axis.
-* Vogel (1979): the sunflower model, k at (sqrt(k), k * golden angle).
-  The golden angle 2*pi / phi^2 (about 137.5 degrees) is the "most
-  irrational" turn, which is why the seeds pack so evenly.
+* Ulam (1963): enteros en una espiral cuadrada. Los primos se agrupan en
+  diagonales, porque muchos polinomios cuadráticos como 4k^2 + 2k + 41 las recorren.
+* Sacks (1994): el entero k en coordenadas polares (sqrt(k), 2*pi*sqrt(k)),
+  así que los cuadrados perfectos se alinean sobre el semieje x positivo.
+* Vogel (1979): el modelo del girasol, k en (sqrt(k), k * ángulo áureo).
+  El ángulo áureo 2*pi / phi^2 (unos 137,5 grados) es el giro "más
+  irracional", y por eso las semillas se reparten de forma tan uniforme.
 """
 
 from __future__ import annotations
@@ -21,10 +21,11 @@ GOLDEN_ANGLE = 2 * np.pi / GOLDEN_RATIO**2  # = pi * (3 - sqrt(5)) rad
 
 
 def ulam_coords(n: int) -> tuple[np.ndarray, np.ndarray]:
-    """Integer (x, y) coordinates of 1..n on Ulam's square spiral.
+    """Coordenadas enteras (x, y) de 1..n en la espiral cuadrada de Ulam.
 
-    1 sits at the origin, then the walk goes right, up, left, down with
-    step lengths 1, 1, 2, 2, 3, 3, ... Index i of the result is number i + 1.
+    El 1 está en el origen y el recorrido va a la derecha, arriba, izquierda
+    y abajo con pasos de longitud 1, 1, 2, 2, 3, 3, ... El índice i del
+    resultado corresponde al número i + 1.
     """
     xs = np.zeros(n, dtype=int)
     ys = np.zeros(n, dtype=int)
@@ -32,7 +33,7 @@ def ulam_coords(n: int) -> tuple[np.ndarray, np.ndarray]:
     x = y = 0
     k, step, turn = 1, 1, 0
     while k < n:
-        for _ in range(2):  # each step length is used twice
+        for _ in range(2):  # cada longitud de paso se usa dos veces
             dx, dy = directions[turn % 4]
             for _ in range(step):
                 if k >= n:
@@ -47,7 +48,7 @@ def ulam_coords(n: int) -> tuple[np.ndarray, np.ndarray]:
 
 
 def sacks_coords(n: int) -> tuple[np.ndarray, np.ndarray]:
-    """Cartesian coordinates of 1..n on the Sacks spiral."""
+    """Coordenadas cartesianas de 1..n en la espiral de Sacks."""
     k = np.arange(1, n + 1)
     r = np.sqrt(k)
     theta = 2 * np.pi * r
@@ -55,7 +56,7 @@ def sacks_coords(n: int) -> tuple[np.ndarray, np.ndarray]:
 
 
 def vogel_coords(n: int, angle: float = GOLDEN_ANGLE) -> tuple[np.ndarray, np.ndarray]:
-    """Cartesian coordinates of 1..n on Vogel's sunflower spiral."""
+    """Coordenadas cartesianas de 1..n en la espiral de girasol de Vogel."""
     k = np.arange(1, n + 1)
     r = np.sqrt(k)
     theta = k * angle
@@ -74,12 +75,12 @@ def plot_spiral(
     size: float = 2.0,
     show_composites: bool = True,
 ) -> plt.Axes:
-    """Scatter the numbers 1..len(x) and highlight the primes.
+    """Dibuja los números 1..len(x) como puntos y resalta los primos.
 
-    The default dark palette makes the primes look like stars.
+    La paleta oscura por defecto hace que los primos parezcan estrellas.
     """
     n = len(x)
-    is_p = prime_mask(n)[1:]  # index i <-> number i + 1
+    is_p = prime_mask(n)[1:]  # índice i <-> número i + 1
     if ax is None:
         _, ax = plt.subplots(figsize=(6, 6))
     ax.set_facecolor(background)

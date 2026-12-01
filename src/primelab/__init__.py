@@ -1,4 +1,4 @@
-"""primelab: prime numbers, primality tests and prime spirals."""
+"""primelab: números primos, tests de primalidad y espirales de primos."""
 
 from primelab.primality import (
     fermat_test,
