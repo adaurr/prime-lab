@@ -1,5 +1,7 @@
 # prime-lab
 
+[![Tests](https://github.com/adaurr/prime-lab/actions/workflows/tests.yml/badge.svg)](https://github.com/adaurr/prime-lab/actions/workflows/tests.yml)
+
 > Números primos dibujados como espirales, comprobados con Fermat y Miller-Rabin, y explorados con estadística.
 
 ![Espirales de primos: Ulam, Sacks y Vogel](figures/prime_spirals.png)
